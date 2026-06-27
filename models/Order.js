@@ -36,6 +36,9 @@ const orderSchema = new mongoose.Schema({
   trackingNumber:     { type: String, default: '' },
   courier:            { type: String, default: '' },
   isWhatsAppConfirmed:{ type: Boolean, default: false },
+  paymentStatus:      { type: String, enum: ['pending','paid','failed','refunded'], default: 'pending' },
+  stripeSessionId:    { type: String, default: '' },
+  stripePaymentId:    { type: String, default: '' },
   statusHistory:      [statusHistorySchema],
 }, { timestamps: true });
 

@@ -13,6 +13,7 @@ const categoryCtrl  = require('../controllers/categoryController');
 const reviewCtrl    = require('../controllers/reviewController');
 const blogCtrl      = require('../controllers/blogController');
 const customerCtrl  = require('../controllers/customerController');
+const stripeCtrl    = require('../controllers/stripeController');
 
 // Conditional upload middleware
 const productUpload = (req, res, next) => {
@@ -170,5 +171,10 @@ router.get   ('/admin/customers',     protect, customerCtrl.getCustomers);
 router.get   ('/admin/customers/:id', protect, customerCtrl.getCustomer);
 router.patch ('/admin/customers/:id', protect, customerCtrl.adminUpdateCustomer);
 router.delete('/admin/customers/:id', protect, customerCtrl.deleteCustomer);
+
+// ── STRIPE PAYMENTS ──────────────────────────────────────────────────────────
+// Webhook must use raw body — add before express.json() in server.js
+router.post('/payments/create-checkout', stripeCtrl.createCheckout);
+router.get ('/payments/verify/:sessionId', stripeCtrl.verifyPayment);
 
 module.exports = router;

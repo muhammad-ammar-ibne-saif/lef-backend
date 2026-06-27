@@ -42,6 +42,7 @@ const settingsSchema = new mongoose.Schema({
     { key:'jazzcash', label:'JazzCash',          description:'Pay with your JazzCash account', isActive:true },
     { key:'easypaisa',label:'Easypaisa',         description:'Pay with your Easypaisa account', isActive:true },
     { key:'bank',     label:'Bank Transfer',     description:'Direct bank transfer', accountDetails:'', isActive:false },
+    { key:'stripe',   label:'Pay by Card (Stripe)', description:'Visa, Mastercard, Apple Pay', isActive:false },
   ]},
   trustBadges: { type: mongoose.Schema.Types.Mixed, default: [
     { icon:'truck',    title:'Free Shipping',    description:'On orders above Rs. 4,000', isActive:true, order:0 },
